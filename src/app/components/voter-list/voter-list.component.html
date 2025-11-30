@@ -1,0 +1,113 @@
+<div class="voter-list">
+  <div class="voter-header">एकूण {{ voters.length || 0 }} मतदार दाखवत आहे</div>
+
+  <div
+    class="voter-card"
+    id="voter-list-top"
+    *ngFor="let v of pagedVoters; let i = index"
+  >
+    <div class="card-inner">
+      <div class="voter-header-outer">
+        <div class="voter-index">
+          {{ (currentPage - 1) * pageSize + i + 1 }}
+        </div>
+        <h5 class="name">{{ v.name | titlecase }}</h5>
+      </div>
+
+      <div class="voter-main">
+        <div class="icon-row">
+          <!-- <div class="icon-item" *ngIf="v.firstName || v.lastName">
+            <span class="pi pi-user"></span>
+            <div class="icon-text">
+              {{ (v.firstName || "") + (v.lastName ? " " + v.lastName : "") }}
+            </div>
+          </div> -->
+          <div class="muted small" *ngIf="v.marathiName">
+            {{ v.marathiName }}
+          </div>
+
+          <div class="voter-meta">
+            <div class="badge age">{{ v.age }} वर्षे</div>
+            <div
+              class="badge"
+              [ngClass]="v.gender === 'पुरुष' ? 'male' : 'female'"
+            >
+              {{ v.gender }}
+            </div>
+          </div>
+
+          <div class="icon-item" *ngIf="v.epicNo">
+            <!-- <span class="pi pi-id-card"></span> -->
+            <div class="icon-text">{{ v.epicNo }}</div>
+          </div>
+
+          <div class="icon-item" *ngIf="v.boothNumber">
+            <label>Booth Number:</label>
+            <div class="icon-text">{{ v.boothNumber }}</div>
+          </div>
+          <div class="icon-item" *ngIf="v.ward">
+            <label>SR.No.Boothwise:</label>
+            <div class="icon-text">{{ v.ward }}</div>
+          </div>
+          <!-- <div class="icon-item" *ngIf="v.acNumber">
+            <span class="pi pi-globe"></span>
+            <div class="icon-text">AC: {{ v.acNumber }}</div>
+          </div>
+
+          <div class="icon-item" *ngIf="v.partNumber">
+            <span class="pi pi-book"></span>
+            <div class="icon-text">Part: {{ v.partNumber }}</div>
+          </div>
+
+          <div class="icon-item" *ngIf="v.serialNoInPart">
+            <span class="pi pi-sort-numeric-up"></span>
+            <div class="icon-text">Serial: {{ v.serialNoInPart }}</div>
+          </div>
+          <div class="icon-item" *ngIf="v.boothNumber">
+            <span class="pi pi-home"></span>
+            <div class="icon-text">{{ v.boothNumber }}</div>
+          </div> -->
+
+          <!-- <div class="icon-item" *ngIf="v.details">
+            <span class="pi pi-hash"></span>
+            <div class="icon-text">{{ v.details }}</div>
+          </div>
+        </div> -->
+        </div>
+
+        <div>
+          <img src="../../../assets/images/auto.png" />
+        </div>
+
+        <!-- <div class="voter-meta">
+          <div class="badge age">{{ v.age }} वर्षे</div>
+          <div
+            class="badge"
+            [ngClass]="v.gender === 'पुरुष' ? 'male' : 'female'"
+          >
+            {{ v.gender }}
+          </div>
+        </div> -->
+      </div>
+
+      <div class="address muted" *ngIf="v.boothName || v.boothAddress">
+        <span class="pi pi-map-marker"></span>
+        {{ v.boothName }}{{ v.boothName && v.boothAddress ? " — " : ""
+        }}{{ v.boothAddress }}
+      </div>
+    </div>
+  </div>
+  <div class="pagination-controls" *ngIf="totalPages > 1">
+    <button class="btn" (click)="prev()" [disabled]="currentPage === 1">
+      Prev
+    </button>
+    <span class="page-info">Page {{ currentPage }} / {{ totalPages }}</span>
+    <button
+      class="btn"
+      (click)="next()"
+      [disabled]="currentPage === totalPages"
+    >
+      Next
+    </button>
+  </div>
+</div>

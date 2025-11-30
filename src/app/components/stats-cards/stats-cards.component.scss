@@ -1,0 +1,55 @@
+.stat-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 14px;
+  margin: 6px;
+  text-align: center;
+  border-radius: 12px;
+  color: var(--text);
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary-2);
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 10px;
+  }
+}
+
+.stats-row {
+  display: flex;
+  gap: 0 5px;
+  margin-top: 0 !important;
+}
+.stat-col {
+  flex: 1 1 0;
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    background: transparent;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    display: block;
+  }
+  .stat-card {
+    width: 100%;
+    margin: 0px 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .number {
+    font-size: 18px;
+  }
+}

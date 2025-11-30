@@ -1,0 +1,32 @@
+<div class="filters-wrap mt-3">
+  <div class="search-col">
+    <input
+      class="form-control search-input"
+      placeholder="🔍 नाव, मतदार क्रमांक किंवा पत्ता शोधा..."
+      [(ngModel)]="search"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+
+  <div class="age-col">
+    <div class="age-label">Epic No.</div>
+    <input
+      class="form-control age-input"
+      type="text"
+      placeholder="Epic No."
+      [(ngModel)]="epicNo"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+
+  <div class="age-col">
+    <div class="age-label">वय</div>
+    <input
+      class="form-control age-input"
+      type="number"
+      placeholder="Age"
+      [(ngModel)]="age"
+      (ngModelChange)="applyFilters()"
+    />
+  </div>
+</div>

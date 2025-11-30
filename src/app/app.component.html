@@ -1,0 +1,9 @@
+<app-header></app-header>
+
+<div class="container mt-3">
+  <app-stats-cards [voters]="filteredVoters"></app-stats-cards>
+
+  <app-filters (filterChanged)="onFiltersApplied($event)"></app-filters>
+
+  <app-voter-list [voters]="filteredVoters"></app-voter-list>
+</div>

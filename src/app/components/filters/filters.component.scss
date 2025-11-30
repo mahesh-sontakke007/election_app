@@ -1,0 +1,206 @@
+:host {
+  display: block;
+}
+
+.filters-row {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0 22px 0;
+  align-items: center;
+}
+
+.filter-box {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.apply-btn {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.clear-link {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filters-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.search-col {
+  flex: 1 1 40%;
+}
+.select-col {
+  flex: 0 0 18%;
+}
+.age-col {
+  flex: 0 0 18%;
+  display: flex;
+  align-items: center;
+}
+.search-input {
+  width: 100%;
+}
+.age-input {
+  width: 80px;
+}
+
+/* Visual tuning to match screenshot */
+.filters-wrap {
+  background: transparent;
+  padding: 0 10px 10px 10px;
+  border-radius: 8px;
+  margin-top: 5px !important;
+}
+.search-input,
+.age-input {
+  border: 2px solid rgba(255, 106, 25, 0.24);
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+}
+
+:host ::ng-deep .p-dropdown {
+  border: 2px solid rgba(255, 106, 25, 0.24);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.search-input {
+  padding-left: 14px;
+}
+
+/* Placeholder coloring */
+.search-input::placeholder,
+.age-input::placeholder {
+  color: #7a7a7a;
+  opacity: 1;
+}
+
+/* Ensure input typed text remains dark */
+.search-input,
+.age-input {
+  color: #222;
+}
+
+.age-col {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.age-label,
+.age-to {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.age-to {
+  color: var(--text);
+  font-weight: 700;
+}
+
+:host ::ng-deep .p-dropdown {
+  padding: 4px 6px;
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-label {
+  padding-left: 12px;
+}
+@media (max-width: 480px) {
+  .filters-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .select-col,
+  .age-col {
+    flex-basis: auto;
+  }
+  .age-input {
+    width: 100%;
+  }
+}
+
+/* PrimeNG dropdown visual polish (scoped) */
+:host ::ng-deep .p-dropdown {
+  width: 100%;
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-label {
+  padding: 10px 12px;
+  color: #222 !important;
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-trigger {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 179, 166, 0.12),
+    rgba(255, 107, 129, 0.08)
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-clear {
+  color: var(--muted);
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-panel {
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(3, 22, 20, 0.08);
+  padding: 6px 6px;
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-items .p-dropdown-item {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #222;
+}
+
+:host ::ng-deep .p-dropdown .p-dropdown-items .p-dropdown-item.p-highlight,
+:host ::ng-deep .p-dropdown .p-dropdown-items .p-dropdown-item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 179, 166, 0.12),
+    rgba(255, 107, 129, 0.06)
+  );
+}
+
+/* Slightly larger trigger icon */
+:host ::ng-deep .p-dropdown .p-dropdown-trigger .p-dropdown-trigger-icon {
+  font-size: 1.05rem;
+  color: #222 !important;
+}
+
+/* Ensure any icon elements inside the trigger are visible */
+:host ::ng-deep .p-dropdown .p-dropdown-trigger i,
+:host ::ng-deep .p-dropdown .p-dropdown-trigger svg,
+:host ::ng-deep .p-dropdown .p-dropdown-trigger .pi {
+  color: #222 !important;
+  fill: #222 !important;
+}
+
+/* Make the clear icon visible */
+:host ::ng-deep .p-dropdown .p-dropdown-clear {
+  color: #555 !important;
+}
+
+/* Fix width on small screens */
+@media (max-width: 480px) {
+  :host ::ng-deep .p-dropdown {
+    width: 100%;
+  }
+}
